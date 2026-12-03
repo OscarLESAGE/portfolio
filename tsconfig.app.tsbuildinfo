@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/layout.tsx","./src/components/leaguecomparator.tsx","./src/components/pipelineexplorer.tsx","./src/data/pipelines.ts","./src/data/projects.ts","./src/lib/playersimilarity.test.ts","./src/lib/playersimilarity.ts","./src/pages/homepage.tsx","./src/pages/projectdetailpage.tsx","./src/pages/stackpage.tsx"],"version":"5.9.3"}

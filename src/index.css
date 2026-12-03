@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F4F2EC;
+  --color-surface: #EBE7DD;
+  --color-surface-elevated: #FAF9F5;
+  --color-ink: #121417;
+  --color-ink-muted: #555A64;
+  --color-rule: #D6D0C4;
+  --color-accent: #C8431A;
+  --color-accent-soft: #F5E3DC;
+  --color-live: #1B7A4E;
+  --color-live-soft: #E0F0E8;
+
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+}
+
+.blueprint-grid {
+  background-color: var(--color-surface-elevated);
+  background-image:
+    linear-gradient(to right, rgba(18, 20, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 20, 23, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-dash-flow {
+    animation: none;
+  }
+}
